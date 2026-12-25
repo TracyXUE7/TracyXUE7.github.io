@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interests | Chenxi Xue</title>
+  <link rel="icon" href="monogram.svg">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="gallery.css?v=8">
+  <script src="gallery.js?v=8" defer></script>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="index.html">About</a>
+    <a href="talks.html">Talks &amp; Reading</a>
+    <a href="interests.html" aria-current="page">Interests</a>
+  </nav>
+  <header>
+    <h1>Interests</h1>
+  </header>
+  <main>
+    <section id="cats">
+      <h2>My cats</h2>
+      <div id="cats-together" class="photos">
+        <button type="button" aria-label="View Cheetoto, Boo and MiaoMiao together">
+          <img src="together.jpeg" alt="Cheetoto, the orange cat, Boo, the black cat, and MiaoMiao, the gray and white cat, together around their cat tree">
+        </button>
+      </div>
+      <div class="pets">
+        <!-- 将照片放入仓库根目录，取消对应 img 行的注释。每只猫可以有多张照片。 -->
+        <div class="pet" id="cheetoto">
+          <div id="cheetoto-gallery" class="photos">
+            <!-- <img src="cheetoto.jpg" alt="Cheetoto" title="Cheetoto"> -->
+          </div>
+          <button id="cheetoto-empty" class="pet-pick" type="button" aria-label="Preview photos of Cheetoto"></button>
+          <h3>Cheetoto</h3>
+          <small>Orange cat</small>
+          <input hidden type="file" id="cheetoto-files" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple>
+          <div class="tools" id="cheetoto-tools" hidden>
+            <button id="cheetoto-add">Add photos</button>
+            <button id="cheetoto-clear">Clear preview</button>
+          </div>
+          <p role="status" class="status" id="cheetoto-status"></p>
+        </div>
+        <div class="pet" id="boo">
+          <div id="boo-gallery" class="photos">
+            <!-- <img src="boo.jpg" alt="Boo" title="Boo"> -->
+          </div>
+          <button id="boo-empty" class="pet-pick" type="button" aria-label="Preview photos of Boo"></button>
+          <h3>Boo</h3>
+          <small>Black cat</small>
+          <input hidden type="file" id="boo-files" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple>
+          <div class="tools" id="boo-tools" hidden>
+            <button id="boo-add">Add photos</button>
+            <button id="boo-clear">Clear preview</button>
+          </div>
+          <p role="status" class="status" id="boo-status"></p>
+        </div>
+        <div class="pet" id="miaomiao">
+          <div id="miaomiao-gallery" class="photos">
+            <!-- <img src="miaomiao.jpg" alt="MiaoMiao" title="MiaoMiao"> -->
+          </div>
+          <button id="miaomiao-empty" class="pet-pick" type="button" aria-label="Preview photos of MiaoMiao"></button>
+          <h3>MiaoMiao</h3>
+          <small>British Shorthair</small>
+          <input hidden type="file" id="miaomiao-files" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple>
+          <div class="tools" id="miaomiao-tools" hidden>
+            <button id="miaomiao-add">Add photos</button>
+            <button id="miaomiao-clear">Clear preview</button>
+          </div>
+          <p role="status" class="status" id="miaomiao-status"></p>
+        </div>
+      </div>
+      <small id="preview-note">Select a frame to preview photos on this device. Refreshing clears previews.</small>
+    </section>
+
+    <h2>Artwork</h2>
+    <p>I enjoy drawing and character illustration.</p>
+    <div id="gallery" class="photos">
+      <img src="green-character-sketches.png" alt="Colorful sketches of green-haired characters, including one wearing a space helmet">
+      <img src="bass-player.jpeg" alt="Illustration of a seated musician playing a blue electric bass">
+      <img src="teal-haired-character.jpeg" alt="Teal-haired character wearing a black outfit and holding a phone">
+      <img src="surreal-illustration.jpeg" alt="Surreal horror illustration of a green-haired character in white with anatomical imagery">
+      <img src="character-illustration.jpeg" alt="Character illustration with black curled twin tails, red eyes and a red tie">
+      <img src="black-cat-studies.jpeg" alt="Watercolor sketches of a black cat in two poses">
+      <img src="sleeping-cat.jpeg" alt="Watercolor of a sleeping gray and white cat in a sketchbook">
+      <!-- 把画作放入仓库根目录，再去掉下面相应 img 行的注释，修改文件名和描述。 -->
+      <img src="hatsune-miku.jpeg" alt="Hatsune Miku with turquoise twin tails making peace signs">
+      <img src="cat-watercolor.jpeg" alt="Watercolor painting of a gray and white cat with yellow eyes">
+      <img src="sketchbook-watercolor.jpeg" alt="Watercolor sketchbook spread with a blue character and a reclining gray and white cat">
+    </div>
+    <div id="empty">
+      <div class="frames">
+        <button type="button" aria-label="Choose artwork for preview, first frame"></button>
+        <button type="button" aria-label="Choose artwork for preview, second frame"></button>
+        <button type="button" aria-label="Choose artwork for preview, third frame"></button>
+      </div>
+      <small>Choose images to preview here. They stay on your device.</small>
+    </div>
+    <input hidden type="file" id="files" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple>
+    <div class="tools" id="tools" hidden>
+      <button id="add">Add images</button>
+      <button id="clear">Clear preview</button>
+    </div>
+    <p role="status" class="status" id="status"></p>
+    <dialog aria-label="Image viewer">
+      <div class="controls">
+        <span id="counter" aria-live="polite"></span>
+        <button id="zoom">Zoom in</button>
+        <button id="close" autofocus>Close</button>
+      </div>
+      <div id="stage"><img id="full" alt=""></div>
+      <div class="controls">
+        <button id="prev">Previous</button>
+        <span id="caption"></span>
+        <button id="next">Next</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
